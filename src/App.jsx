@@ -1,9 +1,7 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
-import TopBar from './components/header/TopBar'
-import Navbar from './components/header/Navbar'
-import Footer from './components/footer/Footer'
 import BackgroundDecorations from './components/common/BackgroundDecorations'
 import AdmissionPopup from './components/common/AdmissionPopup'
+import Header from './components/header/Header'
 import HomePage from './pages/HomePage'
 import AboutPage from './pages/AboutPage'
 import AcademicsPage from './pages/AcademicsPage'
@@ -12,6 +10,7 @@ import FacilitiesPage from './pages/FacilitiesPage'
 import FacultyPage from './pages/FacultyPage'
 import GalleryPage from './pages/GalleryPage'
 import ContactPage from './pages/ContactPage'
+import Footer from './components/footer/Footer'
 
 function App() {
   return (
@@ -23,8 +22,7 @@ function App() {
 
         {/* Foreground Content */}
         <div className="relative z-10 flex flex-col flex-1">
-          <TopBar />
-          <Navbar />
+          <Header />          
 
           <main className="flex-1 w-full">
             <Routes>
