@@ -207,8 +207,7 @@ export default function AdmissionPopup({
             </div>
 
             <h2 className="text-2xl sm:text-[26px] font-extrabold text-[#0B1F3A] dark:text-white tracking-tight leading-tight">
-              Admissions Open for{' '}
-              <span className="text-[#E8792A]">2026–27</span>
+              Admissions Test Open
             </h2>
 
             <p className="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
