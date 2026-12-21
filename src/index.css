@@ -1,0 +1,118 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-heading: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+}
+
+/* --- Modern Base Typography --- */
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+    overflow-x: hidden;
+  }
+
+  body {
+    line-height: 1.6;
+    color: #1e293b;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+  }
+
+  h1 {
+    font-size: clamp(1.875rem, 4vw, 3rem); /* ~30px mobile, ~48px desktop */
+    font-weight: 800;
+  }
+
+  h2 {
+    font-size: clamp(1.5rem, 3vw, 2.25rem); /* ~24px mobile, ~36px desktop */
+    font-weight: 800;
+  }
+
+  h3 {
+    font-size: clamp(1.125rem, 1.8vw, 1.25rem); /* ~18px–20px */
+    font-weight: 700;
+  }
+
+  p {
+    font-size: 0.9375rem; /* 15px - crisp modern UI size */
+    line-height: 1.65;
+  }
+}
+
+/* --- Global Smooth Transition --- */
+body,
+section,
+header,
+div,
+h1,
+h2,
+h3,
+p,
+a {
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+/* --- Dark Mode Base (Soft Slate) --- */
+html.dark body {
+  background-color: #1e293b;
+  color: #f1f5f9;
+}
+
+/* Light backgrounds -> Soft Dark */
+html.dark .bg-white,
+html.dark .bg-gray-50,
+html.dark .bg-slate-50,
+html.dark .bg-\[\#F1F5F9\],
+html.dark .bg-\[\#F8FAFC\] {
+  background-color: #1e293b;
+}
+
+/* About Page Banner Gradient Override */
+html.dark .bg-gradient-to-b.from-\[\#FFF7EC\] {
+  background-image: linear-gradient(to bottom, #243247, #1e293b);
+  border-color: #334155;
+}
+
+/* Cards & Navbar slightly lighter than page bg */
+html.dark .rounded-2xl.bg-white,
+html.dark header.bg-white {
+  background-color: #283548;
+}
+
+/* Borders */
+html.dark .border-slate-100,
+html.dark .border-slate-200,
+html.dark .border-slate-200\/80,
+html.dark .border-amber-100\/80 {
+  border-color: #3b4c63;
+}
+
+/* Headings & dark text -> Light text */
+html.dark .text-\[\#0B1F3A\],
+html.dark .text-\[\#1E293B\],
+html.dark .text-slate-900,
+html.dark .text-slate-700 {
+  color: #f8fafc;
+}
+
+html.dark .text-slate-600,
+html.dark .text-slate-500 {
+  color: #cbd5e1;
+}
+
+/* Icon light boxes */
+html.dark .bg-\[\#FFF6E9\],
+html.dark .bg-\[\#FFF9F0\] {
+  background-color: rgba(232, 121, 42, 0.18);
+}
