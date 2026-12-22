@@ -1,12 +1,11 @@
 import React from 'react'
-import { Link } from 'react-router-dom'
-import { GraduationCap, ChevronRight } from 'lucide-react'
+import { Download, ChevronRight } from 'lucide-react'
 
 export default function AdmissionsCtaBanner({
   title,
   subtitle,
-  buttonLabel = 'Apply Online',
-  buttonLink = '/admissions',
+  buttonLabel = 'Download Registration Form',
+  buttonLink = '/Pathshala-Registration-Form.pdf',
 }) {
   if (!title) return null
 
@@ -83,14 +82,15 @@ export default function AdmissionsCtaBanner({
           <div className="h-[2px] w-10 rounded-full animate-line-shimmer" />
         </div>
 
-        {/* Right Button with Icon */}
-        <Link
-          to={buttonLink}
+        {/* Right Button: Download Registration Form PDF */}
+        <a
+          href="/Pathshala-Registration-Form.pdf"
+          download="Pathshala-Registration-Form.pdf"
           className="group inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#E8792A] hover:bg-[#d3671e] text-white text-sm font-semibold shadow-sm hover:shadow-md hover:shadow-orange-500/20 active:scale-[0.98] transition-all whitespace-nowrap shrink-0"
         >
-          <GraduationCap className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:-rotate-6 group-hover:scale-110" />
-          <span>{buttonLabel}</span>
-        </Link>
+          <Download className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:translate-y-0.5" />
+          <span>Download Registration Form</span>
+        </a>
       </div>
     </section>
   )
