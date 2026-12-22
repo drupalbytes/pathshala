@@ -39,25 +39,40 @@ export default function AdmissionsPage() {
 
   if (!data) return null
 
+  const steps = data.steps || []
+  const eligibilityRows = data.eligibilityRows || []
+  const requiredDocuments = data.requiredDocuments || []
+  const feeRows = data.feeRows || []
+  const classOptions = data.classOptions || []
+
   return (
     <div className="bg-[#F8FAFC]">
       <AdmissionsBanner title={data.bannerTitle} subtitle={data.bannerSubtitle} />
-      <AdmissionSteps steps={data.steps} />
+
+      {steps.length > 0 && <AdmissionSteps steps={steps} />}
 
       {/* Main 2-Column Content */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 mt-8 sm:mt-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
           {/* Left Column: Eligibility, Documents, Fee Structure */}
           <div className="lg:col-span-7 flex flex-col gap-6">
-            <AgeEligibility
-              heading={data.eligibilityHeading}
-              rows={data.eligibilityRows}
-            />
-            <RequiredDocuments
-              heading={data.documentsHeading}
-              documents={data.requiredDocuments}
-            />
-            <FeeStructure heading={data.feeHeading} rows={data.feeRows} />
+            {eligibilityRows.length > 0 && (
+              <AgeEligibility
+                heading={data.eligibilityHeading}
+                rows={eligibilityRows}
+              />
+            )}
+
+            {requiredDocuments.length > 0 && (
+              <RequiredDocuments
+                heading={data.documentsHeading}
+                documents={requiredDocuments}
+              />
+            )}
+
+            {feeRows.length > 0 && (
+              <FeeStructure heading={data.feeHeading} rows={feeRows} />
+            )}
           </div>
 
           {/* Right Column: Sticky Enquiry Form */}
@@ -65,7 +80,7 @@ export default function AdmissionsPage() {
             <AdmissionEnquiryForm
               heading={data.formHeading}
               subtitle={data.formSubtitle}
-              classOptions={data.classOptions}
+              classOptions={classOptions}
             />
           </div>
         </div>
