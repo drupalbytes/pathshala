@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   X,
@@ -8,39 +8,57 @@ import {
   GraduationCap,
 } from 'lucide-react'
 
+const POPUP_STORAGE_KEY = 'pathshala_admission_popup_seen'
+
 export default function AdmissionPopup({
   imageUrl = '',
   admissionsLink = '/admissions',
   duration = 5000, // 5 seconds
 }) {
-  const [isOpen, setIsOpen] = useState(true)
+  const [isOpen, setIsOpen] = useState(() => {
+    if (typeof window === 'undefined') return false
+    try {
+      return !sessionStorage.getItem(POPUP_STORAGE_KEY)
+    } catch {
+      return true
+    }
+  })
   const [isPaused, setIsPaused] = useState(false)
+
+  const handleClose = useCallback(() => {
+    setIsOpen(false)
+    try {
+      sessionStorage.setItem(POPUP_STORAGE_KEY, 'true')
+    } catch {
+      // Ignore storage errors (e.g., restricted browsing mode)
+    }
+  }, [])
 
   useEffect(() => {
     if (!isOpen || isPaused) return
 
     const timer = setTimeout(() => {
-      setIsOpen(false)
+      handleClose()
     }, duration)
 
     return () => clearTimeout(timer)
-  }, [isOpen, isPaused, duration])
+  }, [isOpen, isPaused, duration, handleClose])
 
   useEffect(() => {
     if (!isOpen) return
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape') setIsOpen(false)
+      if (e.key === 'Escape') handleClose()
     }
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [isOpen])
+  }, [isOpen, handleClose])
 
   if (!isOpen) return null
 
   return (
     <div
       className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-[#071526]/70 backdrop-blur-md"
-      onClick={() => setIsOpen(false)}
+      onClick={handleClose}
       role="dialog"
       aria-modal="true"
       aria-label="Admissions Open 2026–27"
@@ -85,7 +103,7 @@ export default function AdmissionPopup({
         {/* Close Button */}
         <button
           type="button"
-          onClick={() => setIsOpen(false)}
+          onClick={handleClose}
           aria-label="Close popup"
           className="absolute top-3.5 right-3.5 z-20 w-8 h-8 rounded-full bg-slate-100/90 dark:bg-slate-800/90 hover:bg-[#E8792A] text-[#0B1F3A] dark:text-slate-200 hover:text-white flex items-center justify-center transition-all duration-200 cursor-pointer shadow-sm"
         >
@@ -234,7 +252,7 @@ export default function AdmissionPopup({
             <div className="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
               <Link
                 to={admissionsLink}
-                onClick={() => setIsOpen(false)}
+                onClick={handleClose}
                 className="group flex-1 inline-flex items-center justify-center gap-2 bg-[#E8792A] hover:bg-[#d3671e] text-white font-semibold text-sm px-5 py-3 rounded-xl shadow-md shadow-orange-500/20 hover:shadow-lg transition-all"
               >
                 Apply Now
@@ -243,7 +261,7 @@ export default function AdmissionPopup({
 
               <button
                 type="button"
-                onClick={() => setIsOpen(false)}
+                onClick={handleClose}
                 className="px-4 py-3 rounded-xl text-sm font-semibold text-slate-500 dark:text-slate-300 hover:text-[#0B1F3A] dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-700/60 transition-colors cursor-pointer"
               >
                 Later
