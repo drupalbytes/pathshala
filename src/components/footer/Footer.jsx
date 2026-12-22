@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { MapPin, Phone, Mail, Clock } from 'lucide-react'
+import { MapPin, Phone, Mail, Clock, Heart } from 'lucide-react'
 import { client, urlFor } from '../../sanityClient'
 
 const socialHoverClasses = {
@@ -206,13 +206,31 @@ function Footer() {
       </div>
 
       {/* PART 2: FOOTER BOTTOM */}
-      {footerBottom?.copyrightText && (
-        <div className="border-t border-white/10">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 text-center text-xs sm:text-sm text-slate-400">
-            {footerBottom.copyrightText}
-          </div>
+      <div className="border-t border-white/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 text-center text-xs sm:text-sm text-slate-400">
+          <p className="flex flex-wrap items-center justify-center gap-1.5">
+            {footerBottom?.copyrightText && (
+              <span>{footerBottom.copyrightText}</span>
+            )}
+            {footerBottom?.copyrightText && (
+              <span className="hidden sm:inline">|</span>
+            )}
+            <span className="inline-flex items-center gap-1">
+              Developed with
+              <Heart className="w-3.5 h-3.5 text-red-500 fill-red-500 inline-block" />
+              by{' '}
+              <a
+                href="https://smithranjan.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-amber-400 hover:text-amber-300 hover:underline transition-colors"
+              >
+                smithranjan
+              </a>
+            </span>
+          </p>
         </div>
-      )}
+      </div>
     </footer>
   )
 }
