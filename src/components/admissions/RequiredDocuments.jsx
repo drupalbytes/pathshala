@@ -1,5 +1,14 @@
 import React from 'react'
-import { Check, FileText, Download, Trophy, Home, ClipboardCheck } from 'lucide-react'
+import {
+  Check,
+  FileText,
+  Download,
+  Trophy,
+  Home,
+  ClipboardCheck,
+  CalendarDays,
+  Award,
+} from 'lucide-react'
 
 const defaultDocuments = [
   'Date of Birth Certificate (Issued by Municipal Corp. | 01.04.2014 to 31.03.2016)',
@@ -124,6 +133,45 @@ export default function RequiredDocuments({
           <Download className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:translate-y-0.5" />
           Download Registration Form (PDF)
         </a>
+      </div>
+
+      {/* 3. Pathshala Entrance Test & RK Mission Results (2-Column Strip) */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {/* Pathshala Important Dates */}
+        <div className="bg-[#FFF9F0] border border-amber-200/80 rounded-2xl p-4 sm:p-5 shadow-xs">
+          <div className="flex items-center gap-2.5 mb-2.5">
+            <div className="w-8 h-8 rounded-lg bg-[#E8792A]/15 text-[#E8792A] flex items-center justify-center shrink-0">
+              <CalendarDays className="w-4 h-4" />
+            </div>
+            <h3 className="text-xs sm:text-sm font-extrabold text-[#0B1F3A]">
+              Pathshala Entrance Test
+            </h3>
+          </div>
+          <p className="text-xs text-slate-600 leading-relaxed">
+            <span className="font-bold text-[#0B1F3A]">Form Open:</span> 01 Dec 2026 – 15 Feb 2027
+          </p>
+          <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+            <span className="font-bold text-[#E8792A]">Test Date:</span> 21 Feb 2027 (Sunday)
+          </p>
+        </div>
+
+        {/* RK Mission 2026–27 Results */}
+        <div className="bg-[#ECFDF5] border border-emerald-200/80 rounded-2xl p-4 sm:p-5 shadow-xs">
+          <div className="flex items-center gap-2.5 mb-2.5">
+            <div className="w-8 h-8 rounded-lg bg-emerald-600/15 text-emerald-700 flex items-center justify-center shrink-0">
+              <Award className="w-4 h-4" />
+            </div>
+            <h3 className="text-xs sm:text-sm font-extrabold text-[#0B1F3A]">
+              RK Mission 2026–27
+            </h3>
+          </div>
+          <p className="text-xs text-slate-600 leading-relaxed">
+            <span className="font-bold text-[#0B1F3A]">Purulia:</span> 4 Selected
+          </p>
+          <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+            <span className="font-bold text-emerald-700">Narendrapur:</span> 6 Selected
+          </p>
+        </div>
       </div>
     </div>
   )

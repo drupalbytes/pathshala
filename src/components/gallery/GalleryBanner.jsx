@@ -10,7 +10,7 @@ export default function GalleryBanner({ title, subtitle }) {
             Home
           </Link>
           <span className="mx-2 text-slate-400">&gt;</span>
-          <span className="text-[#0B1F3A] font-semibold">Gallery &amp; Events</span>
+          <span className="text-[#0B1F3A] font-semibold">Gallery</span>
         </div>
 
         <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0B1F3A] tracking-tight uppercase">

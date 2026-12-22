@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { client } from '../sanityClient'
 import GalleryBanner from '../components/gallery/GalleryBanner'
-import UpcomingEvents from '../components/gallery/UpcomingEvents'
 import PhotoGallerySection from '../components/gallery/PhotoGallerySection'
 
 export default function GalleryPage() {
@@ -39,8 +38,7 @@ export default function GalleryPage() {
 
   return (
     <div className="bg-[#F8FAFC] min-h-screen">
-      <GalleryBanner title={data.bannerTitle} subtitle={data.bannerSubtitle} />
-      <UpcomingEvents heading={data.eventsHeading} events={data.upcomingEvents} />
+      <GalleryBanner title={data.bannerTitle} subtitle={data.bannerSubtitle} />      
       <PhotoGallerySection
         heading={data.galleryHeading}
         subtitle={data.gallerySubtitle}

@@ -1,144 +1,244 @@
-import React, { useState } from 'react'
-import { X } from 'lucide-react'
+import React, { useState, useEffect, useCallback } from 'react'
+import { Images, ZoomIn, X, ChevronLeft, ChevronRight } from 'lucide-react'
 
 export default function PhotoGallerySection({
-  heading,
-  subtitle,
+  heading = 'Campus Highlights & Moments',
+  label = 'Photo Collection',
   categories = [],
   photos = [],
 }) {
-  const [activeCategory, setActiveCategory] = useState('All Photos')
-  const [selectedPhoto, setSelectedPhoto] = useState(null)
+  const [activeCategory, setActiveCategory] = useState('All')
+  const [selectedIndex, setSelectedIndex] = useState(null)
 
-  const tabs = ['All Photos', ...categories]
+  // Use Sanity categories if provided, otherwise derive them from photos
+  const uniqueCategories =
+    categories.length > 0
+      ? categories
+      : [...new Set(photos.map((photo) => photo.category).filter(Boolean))]
+
+  const tabs = ['All', ...uniqueCategories]
 
   const filteredPhotos =
-    activeCategory === 'All Photos'
+    activeCategory === 'All'
       ? photos
       : photos.filter((photo) => photo.category === activeCategory)
 
+  const closeLightbox = useCallback(() => setSelectedIndex(null), [])
+
+  const showPrev = useCallback(() => {
+    setSelectedIndex((prev) =>
+      prev === 0 ? filteredPhotos.length - 1 : prev - 1
+    )
+  }, [filteredPhotos.length])
+
+  const showNext = useCallback(() => {
+    setSelectedIndex((prev) =>
+      prev === filteredPhotos.length - 1 ? 0 : prev + 1
+    )
+  }, [filteredPhotos.length])
+
+  // Keyboard navigation for Lightbox
+  useEffect(() => {
+    if (selectedIndex === null) return
+
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') closeLightbox()
+      if (e.key === 'ArrowLeft') showPrev()
+      if (e.key === 'ArrowRight') showNext()
+    }
+
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', handleKeyDown)
+
+    return () => {
+      document.body.style.overflow = ''
+      window.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [selectedIndex, closeLightbox, showPrev, showNext])
+
+  const activePhoto =
+    selectedIndex !== null ? filteredPhotos[selectedIndex] : null
+
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
-      {/* Header */}
-      <div className="text-center mb-6 sm:mb-8">
-        {heading && (
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1F3A] tracking-tight uppercase">
-            {heading}
-          </h2>
-        )}
-        {subtitle && (
-          <p className="mt-2 text-xs sm:text-sm text-slate-600 max-w-xl mx-auto">
-            {subtitle}
-          </p>
-        )}
+      {/* Split Header: Title + Label on Left, Filter Pills on Right */}
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-5 mb-8">
+        <div>
+          {heading && (
+            <h2 className="text-xl sm:text-2xl font-extrabold text-[#0B1F3A] tracking-tight">
+              {heading}
+            </h2>
+          )}
+          {label && (
+            <div className="mt-1 inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#E8792A]">
+              <Images className="w-4 h-4 shrink-0" />
+              <span>{label}</span>
+            </div>
+          )}
+        </div>
+
+        {/* Filter Pills */}
+        <div className="flex flex-wrap items-center gap-2">
+          {tabs.map((tab) => {
+            const isActive = activeCategory === tab
+            return (
+              <button
+                key={tab}
+                type="button"
+                onClick={() => {
+                  setActiveCategory(tab)
+                  setSelectedIndex(null)
+                }}
+                className={`px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold border transition-all duration-200 cursor-pointer ${
+                  isActive
+                    ? 'bg-[#E8792A] text-white border-[#E8792A] shadow-sm shadow-orange-500/20'
+                    : 'bg-white text-[#0B1F3A] border-slate-200 hover:border-[#E8792A]/60 hover:text-[#E8792A]'
+                }`}
+              >
+                {tab}
+              </button>
+            )
+          })}
+        </div>
       </div>
 
-      {/* Filter Pills */}
-      <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 mb-8 sm:mb-10">
-        {tabs.map((tab) => {
-          const isActive = activeCategory === tab
-          return (
-            <button
-              key={tab}
-              type="button"
-              onClick={() => setActiveCategory(tab)}
-              className={`px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold border transition-all duration-200 cursor-pointer ${
-                isActive
-                  ? 'bg-[#E8792A] text-white border-[#E8792A] shadow-sm shadow-orange-500/20'
-                  : 'bg-white text-[#0B1F3A] border-slate-200 hover:border-[#E8792A]/60 hover:text-[#E8792A]'
-              }`}
-            >
-              {tab}
-            </button>
-          )
-        })}
-      </div>
-
-      {/* 2-Column Photo Grid */}
+      {/* 3-Column Photo Grid */}
       {filteredPhotos.length === 0 ? (
-        <div className="text-center py-12 text-sm text-slate-500">
+        <div className="text-center py-12 text-sm text-slate-500 bg-white rounded-2xl border border-slate-200/80">
           No photos found in this category.
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-7">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           {filteredPhotos.map((photo, index) => (
-            <article
+            <button
               key={`${photo.title}-${index}`}
-              onClick={() => setSelectedPhoto(photo)}
-              className="group bg-white rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md hover:border-[#E8792A]/50 overflow-hidden flex flex-col transition-all duration-200 cursor-pointer"
+              type="button"
+              onClick={() => setSelectedIndex(index)}
+              className="group relative overflow-hidden rounded-2xl bg-slate-200 border border-slate-200/80 shadow-xs hover:shadow-lg transition-all duration-300 text-left cursor-pointer aspect-[4/3] w-full"
             >
-              <div className="aspect-[16/8.2] w-full bg-slate-100 overflow-hidden">
-                {photo.imageUrl ? (
-                  <img
-                    src={photo.imageUrl}
-                    alt={photo.title}
-                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                  />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center text-slate-400 text-sm font-medium">
-                    Image Coming Soon
-                  </div>
-                )}
+              {photo.imageUrl ? (
+                <img
+                  src={photo.imageUrl}
+                  alt={photo.title}
+                  loading="lazy"
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center text-slate-500 text-sm font-medium bg-slate-100">
+                  Image Coming Soon
+                </div>
+              )}
+
+              {/* Bottom Dark Gradient Overlay */}
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/90 via-[#0B1F3A]/20 to-transparent opacity-85 group-hover:opacity-95 transition-opacity duration-300" />
+
+              {/* Top-Left Category Pill */}
+              {photo.category && (
+                <span className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-white/95 text-[#0B1F3A] text-[11px] font-bold shadow-xs">
+                  {photo.category}
+                </span>
+              )}
+
+              {/* Top-Right Zoom Icon */}
+              <div className="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-black/35 group-hover:bg-[#E8792A] text-white flex items-center justify-center backdrop-blur-xs transition-all duration-300">
+                <ZoomIn className="w-4 h-4" />
               </div>
 
-              <div className="p-4 sm:p-5">
-                <h3 className="text-base sm:text-lg font-extrabold text-[#0B1F3A] leading-snug">
+              {/* Bottom Title & Caption */}
+              <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-5 text-white">
+                <h3 className="text-sm sm:text-base font-extrabold leading-snug">
                   {photo.title}
                 </h3>
                 {photo.caption && (
-                  <p className="mt-1 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  <p className="text-xs text-slate-200 mt-1 line-clamp-2 leading-relaxed">
                     {photo.caption}
                   </p>
                 )}
               </div>
-            </article>
+            </button>
           ))}
         </div>
       )}
 
       {/* Lightbox Modal */}
-      {selectedPhoto && (
+      {activePhoto && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B1F3A]/80 backdrop-blur-xs"
-          onClick={() => setSelectedPhoto(null)}
           role="dialog"
           aria-modal="true"
+          onClick={closeLightbox}
+          className="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4"
         >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-3xl bg-white rounded-2xl overflow-hidden shadow-2xl"
+          {/* Close Button */}
+          <button
+            type="button"
+            onClick={closeLightbox}
+            aria-label="Close photo preview"
+            className="absolute top-4 right-4 sm:top-6 sm:right-6 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors cursor-pointer"
           >
+            <X className="w-5 h-5" />
+          </button>
+
+          {/* Prev Button */}
+          {filteredPhotos.length > 1 && (
             <button
               type="button"
-              onClick={() => setSelectedPhoto(null)}
-              aria-label="Close photo preview"
-              className="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-white/90 hover:bg-[#E8792A] text-[#0B1F3A] hover:text-white border border-slate-200 flex items-center justify-center transition-colors cursor-pointer"
+              onClick={(e) => {
+                e.stopPropagation()
+                showPrev()
+              }}
+              aria-label="Previous image"
+              className="absolute left-3 sm:left-6 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/15 hover:bg-[#E8792A] text-white flex items-center justify-center transition-colors cursor-pointer"
             >
-              <X className="w-4 h-4" />
+              <ChevronLeft className="w-6 h-6" />
             </button>
+          )}
 
-            {selectedPhoto.imageUrl && (
-            <img
-                src={selectedPhoto.imageUrl}
-                alt={selectedPhoto.title}
-                className="w-full max-h-[70vh] object-cover block"
-            />
+          {/* Active Image Container */}
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="max-w-4xl w-full flex flex-col items-center"
+          >
+            {activePhoto.imageUrl && (
+              <img
+                src={activePhoto.imageUrl}
+                alt={activePhoto.title}
+                className="max-h-[75vh] w-auto rounded-2xl shadow-2xl object-contain"
+              />
             )}
-
-            <div className="p-4 sm:p-5">
-              <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#FFF4E5] text-[#E8792A] text-[11px] font-bold mb-1.5">
-                {selectedPhoto.category}
-              </span>
-              <h3 className="text-lg font-extrabold text-[#0B1F3A]">
-                {selectedPhoto.title}
+            <div className="mt-4 text-center text-white">
+              {activePhoto.category && (
+                <span className="inline-block px-3 py-0.5 rounded-full bg-[#E8792A]/25 text-[#F59E0B] text-xs font-bold mb-1.5">
+                  {activePhoto.category}
+                </span>
+              )}
+              <h3 className="text-base sm:text-lg font-extrabold">
+                {activePhoto.title}
               </h3>
-              {selectedPhoto.caption && (
-                <p className="mt-1 text-xs sm:text-sm text-slate-600">
-                  {selectedPhoto.caption}
+              {activePhoto.caption && (
+                <p className="text-xs sm:text-sm text-slate-300 mt-1">
+                  {activePhoto.caption}
                 </p>
               )}
+              <p className="text-xs text-slate-400 mt-2">
+                {selectedIndex + 1} / {filteredPhotos.length}
+              </p>
             </div>
           </div>
+
+          {/* Next Button */}
+          {filteredPhotos.length > 1 && (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation()
+                showNext()
+              }}
+              aria-label="Next image"
+              className="absolute right-3 sm:right-6 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/15 hover:bg-[#E8792A] text-white flex items-center justify-center transition-colors cursor-pointer"
+            >
+              <ChevronRight className="w-6 h-6" />
+            </button>
+          )}
         </div>
       )}
     </section>
