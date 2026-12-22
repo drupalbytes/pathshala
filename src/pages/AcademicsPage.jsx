@@ -40,17 +40,30 @@ export default function AcademicsPage() {
 
   if (!data) return null
 
+  const wings = data.wings || []
+  const curriculumItems = data.curriculumItems || []
+  const scheduleItems = data.scheduleItems || []
+  const clubs = data.clubs || []
+
   return (
     <div className="bg-[#F8FAFC]">
       <AcademicsBanner title={data.bannerTitle} subtitle={data.bannerSubtitle} />
-      <AcademicWingsTabs wings={data.wings} />
-      <CurriculumAndSchedule
-        curriculumHeading={data.curriculumHeading}
-        curriculumItems={data.curriculumItems}
-        scheduleHeading={data.scheduleHeading}
-        scheduleItems={data.scheduleItems}
-      />
-      <CoCurricularClubs heading={data.clubsHeading} clubs={data.clubs} />
+
+      {wings.length > 0 && <AcademicWingsTabs wings={wings} />}
+
+      {(curriculumItems.length > 0 || scheduleItems.length > 0) && (
+        <CurriculumAndSchedule
+          curriculumHeading={data.curriculumHeading}
+          curriculumItems={curriculumItems}
+          scheduleHeading={data.scheduleHeading}
+          scheduleItems={scheduleItems}
+        />
+      )}
+
+      {(data.clubsHeading || clubs.length > 0) && (
+        <CoCurricularClubs heading={data.clubsHeading} clubs={clubs} />
+      )}
+
       <AdmissionsCtaBanner
         title={data.ctaTitle}
         subtitle={data.ctaSubtitle}
