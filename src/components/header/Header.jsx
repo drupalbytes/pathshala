@@ -105,17 +105,17 @@ export default function Header() {
             }
           `}</style>
 
-          <div className="max-w-7xl mx-auto px-4 py-2 flex flex-col md:flex-row justify-between items-center gap-2">
-            {/* Left Info Items */}
-            <div className="flex flex-wrap justify-center md:justify-start items-center gap-x-4 gap-y-1 text-slate-200">
+          <div className="max-w-7xl mx-auto px-4 py-2 flex flex-col md:flex-row justify-between items-center gap-2 md:gap-8">
+            {/* Evenly Spaced Info Items */}
+            <div className="w-full md:flex-1 flex flex-wrap justify-center md:justify-between items-center gap-x-4 gap-y-1.5 text-slate-200">
               {topBar.udiseCode && (
-                <span className="inline-flex items-center gap-1.5">
+                <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
                   <Hash className="w-3.5 h-3.5 text-[#F59E0B] shrink-0" />
                   U-DISE: {topBar.udiseCode}
                 </span>
               )}
               {topBar.regNo && (
-                <span className="inline-flex items-center gap-1.5">
+                <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
                   <FileText className="w-3.5 h-3.5 text-[#F59E0B] shrink-0" />
                   Reg. No.: {topBar.regNo}
                 </span>
@@ -123,7 +123,7 @@ export default function Header() {
               {topBar.phone && (
                 <a
                   href={`tel:${topBar.phone.replace(/\s+/g, '')}`}
-                  className="inline-flex items-center gap-1.5 hover:text-[#F59E0B] transition-colors"
+                  className="inline-flex items-center gap-1.5 hover:text-[#F59E0B] transition-colors whitespace-nowrap"
                 >
                   <Phone className="w-3.5 h-3.5 text-[#F59E0B] shrink-0" />
                   {topBar.phone}
@@ -132,7 +132,7 @@ export default function Header() {
               {topBar.email && (
                 <a
                   href={`mailto:${topBar.email}`}
-                  className="inline-flex items-center gap-1.5 hover:text-[#F59E0B] transition-colors"
+                  className="inline-flex items-center gap-1.5 hover:text-[#F59E0B] transition-colors whitespace-nowrap"
                 >
                   <Mail className="w-3.5 h-3.5 text-[#F59E0B] shrink-0" />
                   {topBar.email}
@@ -140,8 +140,12 @@ export default function Header() {
               )}
             </div>
 
-            {/* Right Notice + Dark/Light Mode Button */}
-            <div className="flex items-center gap-3 sm:gap-4 shrink-0">
+            {/* Right Notice + Desktop Theme Toggle */}
+            <div
+              className={`${
+                topBar.topNoticeText ? 'flex' : 'hidden lg:flex'
+              } items-center gap-3 sm:gap-4 shrink-0`}
+            >
               {topBar.topNoticeText && (
                 <Link
                   to={topBar.topNoticeLink || '/admissions'}
@@ -156,13 +160,13 @@ export default function Header() {
                 </Link>
               )}
 
-              {/* Circular Light / Dark Mode Toggle */}
+              {/* Circular Light / Dark Mode Toggle (Desktop only) */}
               <button
                 type="button"
                 onClick={() => setIsDark((prev) => !prev)}
                 aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
                 title={isDark ? 'Light Mode' : 'Dark Mode'}
-                className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 border border-white/25 flex items-center justify-center text-[#F97316] transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer shrink-0"
+                className="hidden lg:flex w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 border border-white/25 items-center justify-center text-[#F97316] transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer shrink-0"
               >
                 {isDark ? (
                   <Sun
@@ -238,16 +242,32 @@ export default function Header() {
                 )}
               </nav>
 
-              {/* Mobile Hamburger Button */}
-              <button
-                type="button"
-                onClick={() => setIsOpen(true)}
-                aria-label="Open navigation menu"
-                aria-expanded={isOpen}
-                className="lg:hidden p-2.5 rounded-xl text-[#0B1F3A] bg-slate-100/80 hover:bg-orange-50 hover:text-[#E8792A] active:scale-95 transition-all"
-              >
-                <Menu className="w-6 h-6" />
-              </button>
+              {/* Mobile Actions: Theme Toggle + Hamburger */}
+              <div className="flex lg:hidden items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setIsDark((prev) => !prev)}
+                  aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+                  title={isDark ? 'Light Mode' : 'Dark Mode'}
+                  className="w-10 h-10 rounded-xl bg-slate-100/80 hover:bg-orange-50 text-[#E8792A] flex items-center justify-center active:scale-95 transition-all cursor-pointer"
+                >
+                  {isDark ? (
+                    <Sun className="w-5 h-5" strokeWidth={2} />
+                  ) : (
+                    <Moon className="w-5 h-5" strokeWidth={2} />
+                  )}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setIsOpen(true)}
+                  aria-label="Open navigation menu"
+                  aria-expanded={isOpen}
+                  className="p-2.5 rounded-xl text-[#0B1F3A] bg-slate-100/80 hover:bg-orange-50 hover:text-[#E8792A] active:scale-95 transition-all"
+                >
+                  <Menu className="w-6 h-6" />
+                </button>
+              </div>
             </div>
           </div>
 
