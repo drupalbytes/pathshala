@@ -173,14 +173,25 @@ function Footer() {
                 </li>
               )}
               {contactUs?.phone && (
-                <li className="flex items-center gap-2.5">
-                  <Phone className="w-4 h-4 text-slate-400 shrink-0" />
-                  <a
-                    href={`tel:${contactUs.phone}`}
-                    className="hover:text-amber-400 transition-colors"
-                  >
-                    {contactUs.phone}
-                  </a>
+                <li className="flex items-start gap-2.5">
+                  <Phone className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
+                  <div className="flex flex-wrap gap-x-1.5 gap-y-1">
+                    {contactUs.phone
+                      .split(/[,/]+/)
+                      .map((num) => num.trim())
+                      .filter(Boolean)
+                      .map((num, index, arr) => (
+                        <span key={num} className="inline-flex items-center">
+                          <a
+                            href={`tel:${num.replace(/\s+/g, '')}`}
+                            className="hover:text-amber-400 transition-colors whitespace-nowrap"
+                          >
+                            {num}
+                          </a>
+                          {index < arr.length - 1 && <span>,</span>}
+                        </span>
+                      ))}
+                  </div>
                 </li>
               )}
               {contactUs?.email && (

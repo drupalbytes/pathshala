@@ -134,7 +134,7 @@ export default function Testimonials() {
                   <div className="text-sm sm:text-base font-extrabold text-[#0B1F3A] leading-snug truncate">
                     {item.name}
                   </div>
-                  <div className="text-xs sm:text-sm text-slate-500 leading-snug truncate">
+                  <div className="text-xs sm:text-sm text-slate-500 leading-snug">
                     {item.role}
                   </div>
                 </div>
