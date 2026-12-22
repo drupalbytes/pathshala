@@ -37,6 +37,38 @@ const highlights = [
   },
 ]
 
+export function WhyParentsChoose() {
+  return (
+    <section className="max-w-7xl mx-auto px-4 sm:px-6 mt-8 sm:mt-10">
+      <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-7">
+        <h3 className="text-base sm:text-lg font-extrabold text-[#0B1F3A] mb-5">
+          Why Parents Choose Pathshala
+        </h3>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+          {highlights.map(({ Icon, title, desc, bg, color }) => (
+            <div
+              key={title}
+              className="flex items-start gap-3.5 rounded-xl border border-slate-100 bg-slate-50/60 p-4"
+            >
+              <div
+                className={`w-10 h-10 rounded-xl ${bg} ${color} flex items-center justify-center shrink-0`}
+              >
+                <Icon className="w-5 h-5" strokeWidth={2} />
+              </div>
+              <div>
+                <h4 className="text-sm font-bold text-[#0B1F3A] leading-snug">
+                  {title}
+                </h4>
+                <p className="text-xs sm:text-sm text-slate-500 mt-0.5">{desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
 export default function RequiredDocuments({
   heading = 'Required Documents',
   documents = [],
@@ -92,30 +124,6 @@ export default function RequiredDocuments({
           <Download className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:translate-y-0.5" />
           Download Registration Form (PDF)
         </a>
-      </div>
-
-      {/* 3. Why Choose Pathshala Mini Highlights */}
-      <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6">
-        <h3 className="text-sm sm:text-base font-extrabold text-[#0B1F3A] mb-4">
-          Why Parents Choose Pathshala
-        </h3>
-        <div className="space-y-3">
-          {highlights.map(({ Icon, title, desc, bg, color }) => (
-            <div key={title} className="flex items-start gap-3">
-              <div
-                className={`w-9 h-9 rounded-lg ${bg} ${color} flex items-center justify-center shrink-0 mt-0.5`}
-              >
-                <Icon className="w-4 h-4" strokeWidth={2} />
-              </div>
-              <div>
-                <h4 className="text-xs sm:text-sm font-bold text-[#0B1F3A] leading-snug">
-                  {title}
-                </h4>
-                <p className="text-xs text-slate-500 mt-0.5">{desc}</p>
-              </div>
-            </div>
-          ))}
-        </div>
       </div>
     </div>
   )
